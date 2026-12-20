@@ -55,7 +55,7 @@ python -m venv .venv
 
 Open http://127.0.0.1:8000. The sample works without network once dependencies are installed. Stop with Ctrl+C. An optional `GITHUB_TOKEN` environment variable can increase GitHub's rate limit; use a public-read-only token and never commit it. No token is needed for the sample.
 
-The server includes a basic offline-capable viewer. To build the React client, install Node.js and run `npm ci` followed by `npm run build` in `web/client`, then restart the server. The server serves the built client when available, otherwise it serves the basic viewer. The Playwright tests in `web/client` were written for the earlier interface and need updating and browser verification after the redesign; do not treat them as a verified UI check.
+The server includes a basic offline-capable viewer. To build the React client, install Node.js and run `npm ci` followed by `npm run build` in `web/client`, then restart the server. The server serves the built client when available, otherwise it serves the basic viewer. The Playwright tests in `web/client` have been updated for the redesigned interface but require browser verification. After building, run `npx playwright install chromium` and `npm run test:e2e` from `web/client`; they use scripted Replay and start a temporary local server.
 
 ## Investigations
 
