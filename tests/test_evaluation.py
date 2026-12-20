@@ -65,3 +65,21 @@ def test_blinded_review_and_explicit_denominators():
     item['scores']['scope']=3
     with pytest.raises(ValueError,match='Scores'):
         aggregate(review,mapping)
+
+
+def test_fixture_hash_order_is_cross_platform_and_detects_changes(tmp_path, monkeypatch):
+    import hashlib
+    import evals.run as runner
+
+    folder = tmp_path / "fixtures" / "example"
+    (folder / "catalog").mkdir(parents=True)
+    (folder / "README.md").write_bytes(b"readme\n")
+    (folder / "catalog" / "api.py").write_bytes(b"source\n")
+    monkeypatch.setattr(runner, "ROOT", tmp_path)
+
+    digest = hashlib.sha256()
+    for name, content in [("catalog/api.py", b"source\n"), ("README.md", b"readme\n")]:
+        digest.update(name.encode() + b"\0" + hashlib.sha256(content).digest())
+    assert runner.fixture_digest("example") == digest.hexdigest()
+    (folder / "catalog" / "api.py").write_bytes(b"changed\n")
+    assert runner.fixture_digest("example") != digest.hexdigest()

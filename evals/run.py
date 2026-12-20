@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def fixture_digest(name):
     folder = ROOT / "fixtures" / name
     digest = hashlib.sha256()
-    for path in sorted(folder.rglob("*")):
+    # Preserve the original Windows freeze order on every platform.
+    # Break case-fold ties explicitly so the order is deterministic.
+    for path in sorted(folder.rglob("*"), key=lambda p: (p.relative_to(folder).as_posix().lower(), p.relative_to(folder).as_posix())):
         if path.is_file() and not any(part.startswith(".") or part == "__pycache__" for part in path.relative_to(folder).parts) and path.suffix in (".py", ".md"):
             digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
