@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "cases_sha256": "c0d05720a3743beaae6a5d29e408310d156e827572ff23af69ca8eafdde25102",
+  "fixture_sha256": {
+    "pagination": "72058576aa8dfea9a7c7930cc30e713b30d4488f5d8a6bdd4568da615682f16b",
+    "billing": "91cc03aa857f4546e4802336459b5eed2329896901f7a4761bd6cdf0dade60bb",
+    "inventory": "571ed5f7bac1b47f2760e651d3ea16efd3ddeff800aeb8077f7d94530626a976"
+  },
+  "note": "Labels and original fixtures frozen before evaluation; changes require a new version and invalidate comparisons."
+}

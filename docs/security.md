@@ -1,0 +1,13 @@
+# Security and trust boundaries
+
+RepoPilot is a local development prototype for public repositories. It is not designed for multi-user hosting. Bind the server to loopback; do not expose the Vite development server or the API to the internet.
+
+- The GitHub adapter accepts only public repository identifiers or exact GitHub HTTPS URLs and constructs read-only API requests. It pins a commit before loading selected regular files, applies download limits and rejects redirects. The snapshot can be incomplete.
+- Repository files and model output are untrusted text. The agents are instructed to treat source as data; the application does not give them shell, filesystem or general network tools. Prompt-injection prevention is not a guarantee of correct model behavior.
+- Secret scanning is best effort. Avoid entering credentials or confidential data in tasks and repositories. The Claude provider sends the task, file inventory and selected source excerpts to Anthropic. Review the provider's data policies and charges before live runs.
+- `.env` contains the API key and is Git-ignored. Environment variables take precedence. Saved runs, source excerpts and session information live in the Git-ignored `.repopilot/` directory; protect this directory like local project data. Delete a run in the app to remove its associated records. Generated evaluation reports in `evals/results/` can contain source and model text and are also ignored.
+- Patch operations are checked against cited source and applied only in memory. Review acceptance is not user approval. A session-bound decision is required before downloading the exact reviewed patch. The app never applies patches, installs target dependencies or runs target tests.
+- Syntax parsing occurs in a subprocess with a timeout. On platforms with Python `resource` support it also has process resource limits; Windows currently lacks those additional limits. This is not a complete sandbox for adversarial workloads.
+- Sessions use a same-site, HTTP-only cookie and a CSRF token for state-changing run and decision endpoints. Source and model text are rendered as text, not HTML. These safeguards do not make the app suitable for untrusted remote users or protect against a compromised local machine.
+
+Known gaps include unverified live public-repository and browser approval/download workflows, lack of independent behavioral verification of generated fixes, lack of Windows parser memory/CPU limits, and unverified browser end-to-end checks. Synthetic Claude evaluation results are documented separately; they are not a security audit. Cancellation cannot immediately interrupt an HTTP request already in flight; its late result is discarded.

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.db
+.repopilot/
+evals/results/
+node_modules/
+dist/

@@ -1,0 +1,4 @@
+evals/cases.json text eol=lf
+fixtures/pagination/** text eol=lf
+fixtures/billing/** text eol=lf
+fixtures/inventory/** text eol=lf
